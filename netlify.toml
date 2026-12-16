@@ -2,17 +2,15 @@
   command = "pnpm build"
   publish = "dist"
 
-[build.environment]
-  NODE_VERSION = "20.18.1"
-  NPM_VERSION = "10.8.2"
-
 [[headers]]
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
-    X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    # The page has no JavaScript. Inline styles come from Astro and the map iframe.
+    Content-Security-Policy = "default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; frame-src https://www.google.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
 
 [[headers]]
   for = "/*.js"

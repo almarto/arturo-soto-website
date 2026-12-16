@@ -1,0 +1,5 @@
+# svgo (via astro) still requests css-what 7, which has known vulnerabilities.
+# Remove these once svgo depends on css-what >=8.1.0.
+overrides:
+  svgo>css-what: ^8.1.0
+  css-select>css-what: ^8.1.0

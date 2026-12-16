@@ -98,7 +98,8 @@ describe('Content Tests', () => {
 
     it('should contain responsive media queries', () => {
       expect(html).toContain('@media');
-      expect(html).toContain('max-width: 600px');
+      // The minifier may emit `max-width:600px` or the equivalent `width<=600px`
+      expect(html).toMatch(/@media\s*\((max-width:\s*|width\s*<=\s*)600px\)/);
     });
   });
 
